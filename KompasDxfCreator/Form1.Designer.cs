@@ -34,6 +34,8 @@ namespace KompasDxfCreator
             this.EmbodimentsListView = new System.Windows.Forms.ListView();
             this.modeType = new System.Windows.Forms.ComboBox();
             this.exportMode = new System.Windows.Forms.ComboBox();
+            this.ClearAllButton = new System.Windows.Forms.Button();
+            this.SelectAllButton = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // CreateButton
@@ -49,9 +51,9 @@ namespace KompasDxfCreator
             // EmbodimentsListView
             // 
             this.EmbodimentsListView.HideSelection = false;
-            this.EmbodimentsListView.Location = new System.Drawing.Point(13, 45);
+            this.EmbodimentsListView.Location = new System.Drawing.Point(13, 12);
             this.EmbodimentsListView.Name = "EmbodimentsListView";
-            this.EmbodimentsListView.Size = new System.Drawing.Size(208, 319);
+            this.EmbodimentsListView.Size = new System.Drawing.Size(208, 309);
             this.EmbodimentsListView.TabIndex = 3;
             this.EmbodimentsListView.UseCompatibleStateImageBehavior = false;
             this.EmbodimentsListView.View = System.Windows.Forms.View.List;
@@ -68,7 +70,7 @@ namespace KompasDxfCreator
             "#Снизу",
             "#Слева",
             "#Справа"});
-            this.modeType.Location = new System.Drawing.Point(300, 87);
+            this.modeType.Location = new System.Drawing.Point(300, 58);
             this.modeType.Name = "modeType";
             this.modeType.Size = new System.Drawing.Size(121, 21);
             this.modeType.TabIndex = 4;
@@ -83,16 +85,38 @@ namespace KompasDxfCreator
             "v2007",
             "v2010",
             "v2013"});
-            this.exportMode.Location = new System.Drawing.Point(300, 45);
+            this.exportMode.Location = new System.Drawing.Point(300, 12);
             this.exportMode.Name = "exportMode";
             this.exportMode.Size = new System.Drawing.Size(121, 21);
             this.exportMode.TabIndex = 5;
+            // 
+            // ClearAllButton
+            // 
+            this.ClearAllButton.Location = new System.Drawing.Point(13, 341);
+            this.ClearAllButton.Name = "ClearAllButton";
+            this.ClearAllButton.Size = new System.Drawing.Size(100, 23);
+            this.ClearAllButton.TabIndex = 6;
+            this.ClearAllButton.Text = "Снять всё";
+            this.ClearAllButton.UseVisualStyleBackColor = true;
+            this.ClearAllButton.Click += new System.EventHandler(this.ClearAllButton_Click);
+            // 
+            // SelectAllButton
+            // 
+            this.SelectAllButton.Location = new System.Drawing.Point(121, 341);
+            this.SelectAllButton.Name = "SelectAllButton";
+            this.SelectAllButton.Size = new System.Drawing.Size(100, 23);
+            this.SelectAllButton.TabIndex = 7;
+            this.SelectAllButton.Text = "Выделить всё";
+            this.SelectAllButton.UseVisualStyleBackColor = true;
+            this.SelectAllButton.Click += new System.EventHandler(this.SelectAllButton_Click);
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(450, 386);
+            this.Controls.Add(this.SelectAllButton);
+            this.Controls.Add(this.ClearAllButton);
             this.Controls.Add(this.exportMode);
             this.Controls.Add(this.modeType);
             this.Controls.Add(this.EmbodimentsListView);
@@ -110,6 +134,8 @@ namespace KompasDxfCreator
         private System.Windows.Forms.ListView EmbodimentsListView;
         private System.Windows.Forms.ComboBox modeType;
         private System.Windows.Forms.ComboBox exportMode;
+        private Button ClearAllButton;
+        private Button SelectAllButton;
     }
 }
 

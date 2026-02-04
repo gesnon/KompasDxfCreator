@@ -15,6 +15,7 @@ namespace KompasDxfCreator
     public partial class Form1 : Form
     {
         KompasService kompasService = new KompasService();
+        MyLogger _myLogger = new MyLogger();
         public Form1()
         {
             InitializeComponent();
@@ -26,18 +27,23 @@ namespace KompasDxfCreator
 
         private void CreateButton_Click(object sender, EventArgs e)
         {
+            _myLogger.CreateLogInfo($"СТАРТ----------------------------------------------------------------");
             List<string> checkedEmbodiments = new List<string>();
 
             for(int i = 0; i < EmbodimentsListView.CheckedItems.Count; i++)
             {
                 checkedEmbodiments.Add(EmbodimentsListView.CheckedItems[i].Text);
-            }          
-
-            foreach(string s in checkedEmbodiments)
-            {
-                kompasService.setEmbodiment(s);
-                kompasService.ExportDxf(modeType.SelectedItem.ToString(), exportMode.SelectedItem.ToString()); 
             }
+
+            
+            foreach (string s in checkedEmbodiments)
+            {
+                _myLogger.CreateLogInfo($"Старт для объекта {s}");
+                kompasService.setEmbodiment(s);
+                kompasService.ExportDxf(modeType.SelectedItem.ToString(), exportMode.SelectedItem.ToString());
+                _myLogger.CreateLogInfo($"Успешно завершено для объекта {checkedEmbodiments[0]}");
+            }
+            _myLogger.CreateLogInfo($"ЗАВЕРШЕНИЕ----------------------------------------------------------------");
             MessageBox.Show("Формирование DXF завершено");
         }
         public void MoveFormtoCenter()
@@ -59,6 +65,22 @@ namespace KompasDxfCreator
             for (int i = 0; i < EmbodimentsListView.Items.Count; i++)
             {
 
+                EmbodimentsListView.Items[i].Checked = true;
+            }
+        }
+
+        private void ClearAllButton_Click(object sender, EventArgs e)
+        {
+            for(int i = 0; i < EmbodimentsListView.Items.Count; i++)
+            {
+                EmbodimentsListView.Items[i].Checked=false;
+            }
+        }
+
+        private void SelectAllButton_Click(object sender, EventArgs e)
+        {
+            for (int i = 0; i < EmbodimentsListView.Items.Count; i++)
+            {
                 EmbodimentsListView.Items[i].Checked = true;
             }
         }
