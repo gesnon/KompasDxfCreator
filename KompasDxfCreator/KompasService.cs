@@ -65,7 +65,6 @@ namespace KompasDxfCreator
             embodimentsManager.SetCurrentEmbodiment(name);
         }
 
-
         public IKompasDocument ExportDxf(string mode, string exportMode)
         {
             kompas = (KompasObject)Marshal.GetActiveObject("KOMPAS.Application.5");
@@ -96,7 +95,7 @@ namespace KompasDxfCreator
             IPropertyKeeper propertyKeeper0 = (IPropertyKeeper)part3D;
             IPropertyMng propertyManager = NewKompasAPI as IPropertyMng;
             _Property marking0 = propertyManager.GetProperty(doc3D, 4.0);
-            object valueobozn0;// = null;
+            object valueobozn0;
             bool fromSource0;
             propertyKeeper0.GetPropertyValue(marking0, out valueobozn0, true, out fromSource0);
 
@@ -180,8 +179,7 @@ namespace KompasDxfCreator
                         assView.BendLinesVisible = true;
 
                     assView.Name = (string)valueobozn0; // наименование модели детали
-                                                        //assView.ProjectionName = "#По развертке";                    
-                                                        //assView.ProjectionName = comboBoxView.Text;
+                                                        
                     assView.ProjectionName = mode;                    
                     assView.Update();
                     doc3D.Save();

@@ -31,8 +31,7 @@ namespace KompasDxfCreator
             for(int i = 0; i < EmbodimentsListView.CheckedItems.Count; i++)
             {
                 checkedEmbodiments.Add(EmbodimentsListView.CheckedItems[i].Text);
-            }            
-
+            }          
 
             foreach(string s in checkedEmbodiments)
             {
