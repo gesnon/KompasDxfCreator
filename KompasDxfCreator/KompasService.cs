@@ -266,7 +266,7 @@ namespace KompasDxfCreator
 
                 string outputPath = $@"{doc3D.Path}{embodimentsManager.GetCurrentEmbodimentMarking(ksVariantMarkingTypeEnum.ksVMFullMarking, false)}.dxf";
 
-                pConverterDXF.Convert(transitPath, outputPath, 1, false); // ничего, путь до детали + наименование DXF
+                pConverterDXF.Convert(transitPath, outputPath, 1, false); // ничего, путь до детали + наименование DXF 
 
                 if (File.Exists(transitPath))
                 {
