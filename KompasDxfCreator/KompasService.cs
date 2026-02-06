@@ -65,7 +65,7 @@ namespace KompasDxfCreator
             embodimentsManager.SetCurrentEmbodiment(name);
         }
 
-        public IKompasDocument ExportDxf(string mode, string exportMode)
+        public IKompasDocument ExportDxf(string mode, string exportMode, int rotateAngle)
         {
             kompas = (KompasObject)Marshal.GetActiveObject("KOMPAS.Application.5");
 
@@ -213,11 +213,15 @@ namespace KompasDxfCreator
             lView.Update();
 
             IKompasDocument2D doc2DApi7new = (IKompasDocument2D)NewKompasAPI.Documents.Add(DocumentTypeEnum.ksDocumentFragment, false);
-            ksDocument2D ksdoc2DApi5new = (ksDocument2D)kompas.TransferInterface(doc2DApi7new, (int)Kompas6Constants.ksAPITypeEnum.ksAPI5Auto, 0);
+            ksDocument2D ksdoc2DApi5new = (ksDocument2D)kompas.TransferInterface(doc2DApi7new, (int)Kompas6Constants.ksAPITypeEnum.ksAPI5Auto, 0);                        
 
             CleanGarbage.CleanGab(doc2DApi7old, ksdoc2DApi5old, ref doc2DApi7new, ref ksdoc2DApi5new, BendLinesVisible);
 
             string transitPath = $@"{doc3D.Path}{embodimentsManager.GetCurrentEmbodimentMarking(ksVariantMarkingTypeEnum.ksVMFullMarking, false)}.frw";
+
+            ksdoc2DApi5new.ksSelectGroup(0, 1, -20000, -20000, 20000, 20000);
+            
+            ksdoc2DApi5new.ksRotateObj(0, 0, 0, rotateAngle);
 
             doc2DApi7new.SaveAs(transitPath);
 
@@ -277,8 +281,15 @@ namespace KompasDxfCreator
             }
             NewKompasAPI.HideMessage = ksHideMessageEnum.ksShowMessage;
             doc2D.Close(DocumentCloseOptions.kdDoNotSaveChanges);
+
+
+            
+
             return doc2D;
 
+
         }
+
+        
     }
 }

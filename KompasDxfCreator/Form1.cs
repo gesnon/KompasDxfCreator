@@ -27,6 +27,7 @@ namespace KompasDxfCreator
 
         private void CreateButton_Click(object sender, EventArgs e)
         {
+            int rotateAngle = int.Parse(rotateTextBox.Text);
             _myLogger.CreateLogInfo($"СТАРТ----------------------------------------------------------------");
             List<string> checkedEmbodiments = new List<string>();
 
@@ -40,7 +41,9 @@ namespace KompasDxfCreator
             {
                 _myLogger.CreateLogInfo($"Старт для объекта {s}");
                 kompasService.setEmbodiment(s);
-                kompasService.ExportDxf(modeType.SelectedItem.ToString(), exportMode.SelectedItem.ToString());
+
+                kompasService.ExportDxf(modeType.SelectedItem.ToString(), exportMode.SelectedItem.ToString(), rotateAngle);
+
                 _myLogger.CreateLogInfo($"Успешно завершено для объекта {checkedEmbodiments[0]}");
             }
             _myLogger.CreateLogInfo($"ЗАВЕРШЕНИЕ----------------------------------------------------------------");

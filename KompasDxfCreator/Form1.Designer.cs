@@ -36,6 +36,8 @@ namespace KompasDxfCreator
             this.exportMode = new System.Windows.Forms.ComboBox();
             this.ClearAllButton = new System.Windows.Forms.Button();
             this.SelectAllButton = new System.Windows.Forms.Button();
+            this.rotateLabel = new System.Windows.Forms.Label();
+            this.rotateTextBox = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
             // 
             // CreateButton
@@ -110,11 +112,30 @@ namespace KompasDxfCreator
             this.SelectAllButton.UseVisualStyleBackColor = true;
             this.SelectAllButton.Click += new System.EventHandler(this.SelectAllButton_Click);
             // 
+            // rotateLabel
+            // 
+            this.rotateLabel.AutoSize = true;
+            this.rotateLabel.Location = new System.Drawing.Point(297, 139);
+            this.rotateLabel.Name = "rotateLabel";
+            this.rotateLabel.Size = new System.Drawing.Size(101, 13);
+            this.rotateLabel.TabIndex = 8;
+            this.rotateLabel.Text = "Повернуть на угол";
+            // 
+            // rotateTextBox
+            // 
+            this.rotateTextBox.Location = new System.Drawing.Point(300, 165);
+            this.rotateTextBox.Name = "rotateTextBox";
+            this.rotateTextBox.Size = new System.Drawing.Size(121, 20);
+            this.rotateTextBox.TabIndex = 9;
+            this.rotateTextBox.Text = "0";
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(450, 386);
+            this.Controls.Add(this.rotateTextBox);
+            this.Controls.Add(this.rotateLabel);
             this.Controls.Add(this.SelectAllButton);
             this.Controls.Add(this.ClearAllButton);
             this.Controls.Add(this.exportMode);
@@ -125,6 +146,7 @@ namespace KompasDxfCreator
             this.Name = "Form1";
             this.Text = "Form1";
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -136,6 +158,8 @@ namespace KompasDxfCreator
         private System.Windows.Forms.ComboBox exportMode;
         private Button ClearAllButton;
         private Button SelectAllButton;
+        private Label rotateLabel;
+        private TextBox rotateTextBox;
     }
 }
 
