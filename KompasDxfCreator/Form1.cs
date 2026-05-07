@@ -23,6 +23,7 @@ namespace KompasDxfCreator
             exportMode.SelectedIndex = 0;
             MoveFormtoCenter();
             GetEmbodimentNames();
+
         }
 
         private void CreateButton_Click(object sender, EventArgs e)
