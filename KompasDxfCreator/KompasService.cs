@@ -12,6 +12,7 @@ using System.Runtime.InteropServices;
 using System.IO;
 using System.Text;
 using System.Threading.Tasks;
+using Kompas6Constants3D;
 
 namespace KompasDxfCreator
 {
@@ -63,6 +64,34 @@ namespace KompasDxfCreator
         public void setEmbodiment(string name)
         {
             embodimentsManager.SetCurrentEmbodiment(name);
+
+        }
+
+        public void setEmbodimentTest(string name)
+        {
+            embodimentsManager.SetCurrentEmbodiment(name);
+
+            IKompasDocument3D doc3D = (IKompasDocument3D)KompasAPIObject.ActiveDocument;
+            IPart7 part3D = doc3D.TopPart;
+
+            ISheetMetalBendUnfoldParameters sheetMetalBendUnfoldParameters = part3D as ISheetMetalBendUnfoldParameters;
+
+            ISheetMetalContainer sheetMetalContainer = part3D as ISheetMetalContainer;
+
+
+            bool checkParam = sheetMetalBendUnfoldParameters.IsCreated;
+
+            
+
+           ISurfaceContainer surfaceContainer = part3D as ISurfaceContainer;
+
+
+
+            bool check = sheetMetalBendUnfoldParameters.UpdateParam();
+
+            sheetMetalBendUnfoldParameters.Unfold = true;
+
+
         }
 
         public IKompasDocument ExportDxf(string mode, string exportMode, int rotateAngle)
@@ -274,7 +303,7 @@ namespace KompasDxfCreator
 
                 if (File.Exists(transitPath))
                 {
-                    File.Delete(transitPath);
+                   File.Delete(transitPath);
                 }
 
                 NewKompasAPI.HideMessage = ksHideMessageEnum.ksHideMessageNo;

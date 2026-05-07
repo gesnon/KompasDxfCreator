@@ -36,12 +36,15 @@ namespace KompasDxfCreator
                 checkedEmbodiments.Add(EmbodimentsListView.CheckedItems[i].Text);
             }
 
-            
+
             foreach (string s in checkedEmbodiments)
             {
                 _myLogger.CreateLogInfo($"Старт для объекта {s}");
+                
+                // Это метод, в котором я пробовал добавить в дерево развертку, если её не было 
+                //kompasService.setEmbodimentTest(s);
+                
                 kompasService.setEmbodiment(s);
-
                 kompasService.ExportDxf(modeType.SelectedItem.ToString(), exportMode.SelectedItem.ToString(), rotateAngle);
 
                 _myLogger.CreateLogInfo($"Успешно завершено для объекта {checkedEmbodiments[0]}");
